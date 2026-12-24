@@ -105,7 +105,7 @@ function detak() {
 function foto(l) {
   if (l.foto == null) return '';
   const r = ronde.find(x => x.id === $('ronde').value), i = Number(l.foto), y = r.barisFoto - 1;
-  return `background-image:url('foto/${esc(r.id)}.jpg');background-size:1000% ${r.barisFoto * 100}%;background-position:${i % 10 / 9 * 100}% ${y ? Math.floor(i / 10) / y * 100 : 0}%`;
+  return `background-image:url('foto/${esc(r.id)}.jpg?v=${encodeURIComponent(r.dataPer)}');background-size:1000% ${r.barisFoto * 100}%;background-position:${i % 10 / 9 * 100}% ${y ? Math.floor(i / 10) / y * 100 : 0}%`;
 }
 
 function kartu(l) {
@@ -160,7 +160,7 @@ function gambar() {
 async function muat() {
   const r = ronde.find(x => x.id === $('ronde').value);
   kirimSemua();
-  const jawab = await fetch(`data/${r.id}.json`);
+  const jawab = await fetch(`data/${r.id}.json?v=${encodeURIComponent(r.dataPer)}`);
   if (!jawab.ok) throw Error(jawab.status);
   lots = await jawab.json();
   $('info').textContent = `Harga dan bid per ${r.dataPer} WIB, cek lagi di Yahoo sebelum bid`;
@@ -212,7 +212,7 @@ $('salin').addEventListener('click', async () => {
 });
 
 (async () => {
-  ronde = await (await fetch('data/ronde.json')).json();
+  ronde = await (await fetch('data/ronde.json', {cache: 'no-cache'})).json();
   $('ronde').innerHTML = ronde.map(r => `<option value="${esc(r.id)}">${esc(r.nama)}</option>`).join('');
   await muat();
 })().catch(gagalMuat);
