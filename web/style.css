@@ -1,0 +1,63 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1424);--ink:light-dark(#10151f,#eef2f9);--soft:light-dark(#566072,#a3b0c6);
+--line:light-dark(#d5dae3,#2a3850);--field:light-dark(#fff,#142038);
+--blue:light-dark(#123a7a,#16305f);--pick:light-dark(#123a7a,#dfe9fb);--pickink:light-dark(#fff,#0b1424);
+--red:light-dark(#c4122d,#ff7a86)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+header{background:var(--blue);color:#fff;padding-block:18px 16px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+h1{font-size:clamp(25px,7vw,40px);white-space:nowrap;line-height:1.05;font-weight:800;margin:0}
+header p{grid-column:1/-1;margin:0}
+#berikut{font-weight:600;font-size:18px;margin-top:8px}
+#info{font-size:14px;color:#cfdcf4}
+.ronde select{min-height:44px;border:1px solid #ffffff80;border-radius:6px;background:transparent;padding:0 8px;color:#fff}
+.ronde option{color:#10151f;background:#fff}
+
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px}
+.geser{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.geser button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--field);font-size:15px}
+.geser button[aria-pressed=true]{background:var(--pick);color:var(--pickink);border-color:var(--pick);font-weight:600}
+
+.alat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.alat>*{min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:0 10px;font-size:16px}
+#cari{grid-column:1/-1}
+.cek{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px}
+.cek input{width:20px;height:20px;accent-color:var(--pick)}
+#jumlah{margin:0 0 4px;color:var(--soft);font-size:14px}
+
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:32px}
+article{border-top:1px solid var(--line);padding-block:16px;display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px 14px;align-content:start}
+.foto{width:116px;height:122px;border-radius:6px;display:block;background:var(--line)}
+article p{margin:0}
+.atas{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft)}
+.atas b{color:var(--ink)}
+.harga{font-size:24px;font-weight:800;line-height:1.2}
+.harga small{font-size:14px;font-weight:400;color:var(--soft)}
+.sisa{font-weight:600}
+.sisa.dekat{color:var(--red)}
+.meta{font-size:14px;color:var(--soft)}
+.penuh{grid-column:1/-1;overflow-wrap:anywhere}
+.judul{font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aksi{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px}
+.aksi button,.aksi a,footer button,.ulang{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--field);display:grid;place-items:center;padding:0 12px;text-decoration:none;color:inherit}
+.aksi button[aria-pressed=true]{background:var(--pick);color:var(--pickink);border-color:var(--pick);font-weight:600}
+.aksi button[data-v=tolak][aria-pressed=true]{background:#c4122d;border-color:#c4122d;color:#fff}
+.aksi a{font-weight:600;color:light-dark(#123a7a,#a9c6ff)}
+:disabled{opacity:.5}
+article textarea{grid-column:1/-1;width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:9px 10px;font-size:16px;resize:vertical;field-sizing:content}
+.status{grid-column:1/-1;font-size:14px;color:var(--red)}
+.tutup .foto{filter:grayscale(1);opacity:.6}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding-block:20px 40px}
+footer p{margin:0 0 12px;max-width:65ch}
+#hasil{width:100%;height:180px;margin-top:12px;background:var(--field);border:1px solid var(--line)}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sourcing jam</title>
+<meta name="claude:search" content="Daftar lot lelang jam vintage per ronde, dengan foto, harga, hitung mundur jam tutup dan catatan. Lot bisa disaring per jenis dan verdict, dicari, lalu dinilai Oke, WL atau Tolak dengan komentar. Tampilan putih dengan header biru dan aksen merah, dibuat buat layar HP. Auction watchlist, screening board.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Sourcing jam</h1>
+    <label class="ronde"><span class="sr">Ronde</span><select id="ronde"></select></label>
+    <p id="berikut"></p>
+    <p id="info"></p>
+  </div>
+</header>
+<div id="bar">
+  <div class="wrap">
+    <div class="geser" id="jenis" role="group" aria-label="Jenis lot"></div>
+    <div class="geser" id="verdict" role="group" aria-label="Verdict"></div>
+  </div>
+</div>
+<main class="wrap">
+  <div class="alat">
+    <input id="cari" type="search" placeholder="Cari merek, model, catatan" aria-label="Cari lot">
+    <select id="nilai" aria-label="Saring feedback">
+      <option value="">Semua feedback</option>
+      <option value="belum">Belum dinilai</option>
+      <option value="oke">Oke</option>
+      <option value="wl">WL</option>
+      <option value="tolak">Tolak</option>
+    </select>
+    <select id="urut" aria-label="Urutkan">
+      <option value="tutup">Tutup duluan</option>
+      <option value="verdict">Verdict terbaik</option>
+      <option value="murah">Harga termurah</option>
+      <option value="bid">Bid terbanyak</option>
+    </select>
+  </div>
+  <label class="cek"><input id="buka" type="checkbox" checked> Sembunyiin yang sudah tutup</label>
+  <p id="jumlah" aria-live="polite"></p>
+  <div id="daftar"><p>Memuat lot…</p></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="simpan"></p>
+    <button id="salin" type="button">Salin semua feedback</button>
+    <textarea id="hasil" readonly hidden aria-label="Teks feedback"></textarea>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

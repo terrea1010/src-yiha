@@ -1,6 +1,20 @@
 # src-yiha
 
-Script sourcing jam vintage dari Yahoo! Auctions Japan. Ini salinan apa adanya, belum diubah jadi web app.
+Script sourcing jam vintage dari Yahoo! Auctions Japan. Script aslinya ada di `scripts/`, web app versi pertama ada di `web/`.
+
+## web/
+
+Halaman statis buat buka hasil ronde di HP: foto, saringan, hitung mundur jam tutup (WIB), dan feedback Oke / WL / Tolak plus komentar. Belum menarik data dari Yahoo, isinya dari Excel ronde.
+
+Tambah ronde baru dari Excel:
+
+```
+python3 web/build.py "Screening Jumat 25 Des.xlsx" 2026-12-25 --nama "Jumat 25 Des" --data-per "24 Des 17:25"
+```
+
+Buka di komputer: `python3 -m http.server -d web`, lalu buka `http://localhost:8000`.
+
+Feedback: kalau dibuka sebagai Artifact di claude.ai, tersimpan online di koleksi `feedback` (ID dokumen = ID lot). Di tempat lain cuma tersimpan di browser yang dipakai.
 
 ## scripts/
 
