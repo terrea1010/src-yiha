@@ -119,14 +119,17 @@ function kartu(l) {
 <p class="penuh judul" lang="ja">${esc(l.judul)}</p>
 <div class="aksi">${Object.entries(NILAI).map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${f.status === k}" ${mati}>${n}</button>`).join('')}<a href="${esc(url)}" target="_blank" rel="noopener">Yahoo</a></div>
 <textarea id="k-${esc(l.id)}" rows="1" placeholder="Komentar" aria-label="Komentar" ${mati}>${esc(f.komentar)}</textarea>
-<div class="status" role="status"></div></article>`;
+<div class="simpan"><button type="button" class="kirim" ${mati}>Simpan</button><span class="status" role="status"></span></div></article>`;
 }
 
 function segarkan(el) {
   const id = el.dataset.id, f = feedback[id] || {}, t = el.querySelector('textarea');
   el.querySelectorAll('.aksi button').forEach(b => b.setAttribute('aria-pressed', f.status === b.dataset.v));
   if (t !== document.activeElement) t.value = f.komentar || '';
-  el.querySelector('.status').innerHTML = gagal.has(id) ? 'Belum kesimpan. <button type="button" class="ulang">Coba lagi</button>' : '';
+  const s = el.querySelector('.status');
+  const teks = gagal.has(id) ? 'Belum kesimpan, pencet Simpan lagi' : tertunda.has(id) ? 'Menyimpan…' : f.status || f.komentar ? 'Tersimpan ✓' : '';
+  if (s.textContent !== teks) s.textContent = teks;
+  s.classList.toggle('gagal', gagal.has(id));
 }
 
 function gambar() {
@@ -188,12 +191,15 @@ $('daftar').addEventListener('click', e => {
   const b = e.target.closest('button'), el = e.target.closest('article');
   if (!b || !el) return;
   const id = el.dataset.id;
-  if (b.classList.contains('ulang')) return kirim(id);
+  if (b.classList.contains('kirim')) { if (tertunda.has(id)) kirim(id); return; }
   ubah(id, { status: feedback[id]?.status === b.dataset.v ? '' : b.dataset.v });
   segarkan(el);
 });
 $('daftar').addEventListener('input', e => {
-  if (e.target.matches('textarea')) ubah(e.target.closest('article').dataset.id, { komentar: e.target.value }, true);
+  if (!e.target.matches('textarea')) return;
+  const el = e.target.closest('article');
+  ubah(el.dataset.id, { komentar: e.target.value }, true);
+  segarkan(el);
 });
 $('daftar').addEventListener('focusout', e => {
   const id = e.target.closest('article')?.dataset.id;
