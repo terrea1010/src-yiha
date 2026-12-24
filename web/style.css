@@ -1,10 +1,7 @@
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#0b1424);--ink:light-dark(#10151f,#eef2f9);--soft:light-dark(#566072,#a3b0c6);
---line:light-dark(#d5dae3,#2a3850);--field:light-dark(#fff,#142038);
---blue:light-dark(#123a7a,#16305f);--pick:light-dark(#123a7a,#dfe9fb);--pickink:light-dark(#fff,#0b1424);
---red:light-dark(#c4122d,#ff7a86)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Tanpa light-dark() supaya jalan di iOS lama */
+:root{color-scheme:light;--bg:#fff;--ink:#10151f;--soft:#566072;--line:#d5dae3;--field:#fff;--blue:#123a7a;--pick:#123a7a;--pickink:#fff;--red:#c4122d;--link:#123a7a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1424;--ink:#eef2f9;--soft:#a3b0c6;--line:#2a3850;--field:#142038;--blue:#16305f;--pick:#dfe9fb;--pickink:#0b1424;--red:#ff7a86;--link:#a9c6ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1424;--ink:#eef2f9;--soft:#a3b0c6;--line:#2a3850;--field:#142038;--blue:#16305f;--pick:#dfe9fb;--pickink:#0b1424;--red:#ff7a86;--link:#a9c6ff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:120px}
@@ -52,7 +49,7 @@ article p{margin:0}
 .aksi button,.aksi a,footer button,.ulang{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--field);display:grid;place-items:center;padding:0 12px;text-decoration:none;color:inherit}
 .aksi button[aria-pressed=true]{background:var(--pick);color:var(--pickink);border-color:var(--pick);font-weight:600}
 .aksi button[data-v=tolak][aria-pressed=true]{background:#c4122d;border-color:#c4122d;color:#fff}
-.aksi a{font-weight:600;color:light-dark(#123a7a,#a9c6ff)}
+.aksi a{font-weight:600;color:var(--link)}
 :disabled{opacity:.5}
 article textarea{grid-column:1/-1;width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:9px 10px;font-size:16px;resize:vertical;field-sizing:content}
 .status{grid-column:1/-1;font-size:14px;color:var(--red)}
