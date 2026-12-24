@@ -6,6 +6,8 @@ Script sourcing jam vintage dari Yahoo! Auctions Japan. Script aslinya ada di `s
 
 Halaman statis buat buka hasil ronde di HP: foto, saringan, hitung mundur jam tutup (WIB), dan feedback Oke / WL / Tolak plus komentar. Belum menarik data dari Yahoo, isinya dari Excel ronde.
 
+Dibuka lewat GitHub Pages: https://terrea1010.github.io/src-yiha/ (Settings > Pages > Deploy from a branch, folder `/ (root)`).
+
 Tambah ronde baru dari Excel:
 
 ```
