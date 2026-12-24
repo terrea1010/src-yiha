@@ -1,0 +1,6 @@
+__pycache__/
+.imgcache/
+.screencache/
+*.xlsx
+*.done
+.env

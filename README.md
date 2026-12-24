@@ -1,1 +1,40 @@
 # src-yiha
+
+Script sourcing jam vintage dari Yahoo! Auctions Japan. Ini salinan apa adanya, belum diubah jadi web app.
+
+## scripts/
+
+Urutan pakainya:
+
+| Script | Fungsi | Cara jalanin |
+|---|---|---|
+| `search_brand.py` | Tarik listing per keyword (kategori jam, 23140) | `python3 search_brand.py raw.json LO HI` (jam JST, contoh `2026-12-25T00:00`) |
+| `filter_round.py` | Saringan awal versi sederhana | `python3 filter_round.py raw.json cand.json` |
+| `thumbsheet.py` | Contact sheet foto utama kandidat | `python3 thumbsheet.py cand.json outdir bulk` (atau `single`) |
+| `photos.py` | Semua foto dan deskripsi per lot | `python3 photos.py outdir ids.json` |
+| `build_excel.py` | Saringan lengkap (merek, model, parts, ladies, fullset) lalu Excel | `python3 build_excel.py raw.json picks.json out.xlsx [WIB_dari WIB_sampai]` |
+| `screening_xlsx.py` | Excel screening dengan verdict | `python3 screening_xlsx.py rows.json verdicts.json out.xlsx` |
+
+`picks.json` boleh `{}`. Set `DUMP=rows.json` waktu menjalankan `build_excel.py` untuk dapat hasilnya sebagai JSON, bentuk yang paling gampang dipakai web app.
+
+Install: `pip install -r requirements.txt`
+
+## excel-ronde/
+
+Pembuat Excel ronde 23, 24, dan 25 Desember 2026. Ini arsip buat acuan format dan catatan. Belum bisa dijalanin ulang dari repo ini, karena butuh screenshot dan file data (misalnya `hist.json`) yang tidak ikut tersimpan.
+
+## Cara tarik data yang dipakai sekarang
+
+Ronde terbaru tidak pakai `search_brand.py`, tapi JavaScript yang dijalankan langsung di tab browser. Kodenya tidak pernah disimpan sebagai file. Alurnya:
+
+1. Dari tab `auctions.yahoo.co.jp`, fetch `/search/search?p=<keyword>&auccat=23140&s1=end&o1=a&n=100&b=<offset>`.
+2. Parse `<script id="__NEXT_DATA__">`, ambil `props.pageProps.initialState.search.items.listing.items`.
+3. Satu request per 1,1 detik, tanpa paralel. Tiga request paralel kena HTTP 500.
+4. Detail lot: `/jp/auction/<id>`, ambil `initialState.item.detail.item` (foto dan `descriptionHtml`). Jeda 2-3 detik.
+5. Harga laku 180 hari: `/closedsearch/closedsearch?p=<ref>&n=50`.
+
+## Catatan buat web app
+
+- Halaman web di domain lain tidak bisa fetch Yahoo langsung dari browser (CORS), jadi penarikan data perlu backend, browser extension, atau proses terpisah yang hasilnya di-upload.
+- Aturan saringan ada di `scripts/build_excel.py`. Aturan "bid 0 dan harga di atas ¥12.000 dibuang" di situ sudah tidak dipakai di ronde terbaru.
+- Waktu Yahoo adalah JST, WIB = JST - 2 jam.
