@@ -89,6 +89,19 @@ ROWS = [
     ('n1256880766', S, W, 'BARU. WL. Favre-Leuba kotak model tank, manual, jalan. Kaca retak halus dan cat jarum mengelupas. Rata-rata laku ¥19.349 (4 pcs).'),
     ('o1234711016', S, W, 'BARU. WL. Juvenia Mystery Dial manual, jalan, 27 mm. Unik, tapi harga buka di atas rata-rata laku ¥8.621 (63 pcs).'),
     ('l1255279542', S, W, 'BARU. WL. LIP kotak TV rilis ulang 2005, quartz, jalan, strap ori. Unik, tapi harga buka ¥25.000.'),
+    # Susulan 25 Des malam (laporan user: lot kelewat), foto di lembar4.jpg
+    ('b1257356488', S, X, 'BARU. Zenith automatic seri 100 tahun, bentuk piringan unik. Lens: Zenith S.65 "Keyhole" tahun 60-an. 35 mm, jalan tapi kadang berhenti. Bezel baret, dial ada bintik tipis dan karat kecil di sekitar tanggal, rantai mesh bukan ori.'),
+    ('p1257384467', S, L, 'BARU, temuan lo. Eska kotak model tank 77-228 dial hitam oranye berbatu, manual, jalan tapi butuh servis. Di dalam dial ada debu. Lebar 23 mm.'),
+    ('r1257419801', S, L, 'BARU, temuan lo. Corum 89102 automatic dial silver tekstur angka Romawi, jalan. Dial bersih di foto. Lens: seri Corum Automatic 89127, rantai two-tone kemungkinan bukan bawaannya. Lakunya jauh beda-beda per model.'),
+    ('o1256894416', B, L, 'BARU. 2 Seiko pria jalan: Seiko 5 Sports 6119-6020 dial abu rapi rantai ori, dan Seikomatic-R 8346-9000. Yang Seikomatic ring dalamnya berkarat, strap rusak.'),
+    ('f1257151218', S, L, 'BARU. Rado World Travel automatic 30 jewels, 33 mm, jalan. Ref cocok di Lens. Lapisan gold mengelupas. Rata-rata laku ¥13.525 (67 pcs).'),
+    ('r1257426357', S, L, 'BARU. Longines L4.696.2 quartz dial putih bersih, strap dan buckle ori. Mati, belum dites pakai baterai. Satu pernah laku ¥30.069.'),
+    ('h1256219266', S, L, 'BARU. Roamer kotak two-tone quartz dial silver, box ikut. Status jalan nggak disebut penjual.'),
+    ('u1256846363', T, L, 'BARU. TAG Aquaracer WAF211R Bahamas edisi 1000 pcs, dial biru, rantai ori, belum dites. Rata-rata laku ¥74.716 (3 pcs).'),
+    ('v1233443890', S, W, 'BARU. WL. Roamer segi delapan gold quartz, dial bersih, jalan, strap bukan ori.'),
+    ('1257401756', S, W, 'BARU. WL. Sicura jumping hour automatic, bentuk unik. Mati, kaca retak, dial kotor, case ada korosi. Rata-rata laku ¥14.330 (6 pcs).'),
+    ('b1256015623', T, W, 'BARU. WL. TAG 6000 WH1115 navy, rantai ori, jalan. Harga sudah setara rata-rata laku ¥38.072 (14 pcs).'),
+    ('1256822412', T, W, 'BARU. WL. Raymond Weil Amadeus 200 chrono automatic gold, dial putih bersih, rantai ori, belum dites. Rata-rata laku chrono automatic RW ¥72.901 (5 pcs, model campur).'),
 ]
 if __name__ == '__main__':
     ids = [r[0] for r in ROWS]; assert len(ids) == len(set(ids)); print(len(ids), ' '.join(ids))

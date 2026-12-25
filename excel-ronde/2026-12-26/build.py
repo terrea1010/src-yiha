@@ -1,8 +1,8 @@
-"""Rakit ronde 26 Des buat web app dari rows.py, harga.json, dan 3 screenshot lembar foto.
+"""Rakit ronde 26 Des buat web app dari rows.py, harga.json, dan 4 screenshot lembar foto.
 
-python3 build.py lembar1.jpg lembar2.jpg lembar3.jpg "25 Des HH:MM"
+python3 build.py lembar1.jpg lembar2.jpg lembar3.jpg lembar4.jpg "25 Des HH:MM"
 Lembar foto: 8 kolom x 5 baris sel 187x195 px pada viewport 1500x1000, urutan sama dengan ROWS.
-Isi tiap lembar ada di ISI; lembar terakhir berisi lot susulan.
+Isi tiap lembar ada di ISI; dua lembar terakhir berisi lot susulan.
 """
 import datetime, json, pathlib, sys
 from PIL import Image, ImageOps
@@ -11,8 +11,8 @@ from rows import ROWS
 RONDE, NAMA = '2026-12-26', 'Sabtu 26 Des'
 WEB = pathlib.Path(__file__).resolve().parents[2] / 'web'
 KOLOM, LEBAR, TINGGI = 10, 144, 151
-lembar = [Image.open(p).convert('RGB') for p in sys.argv[1:4]]
-ISI = [40, 33, 40]
+lembar = [Image.open(p).convert('RGB') for p in sys.argv[1:5]]
+ISI = [40, 33, 13, 40]
 SEL = [(l, k) for l, isi in enumerate(ISI) for k in range(isi)]
 harga = json.load(open('harga.json'))  # id: [harga, bid, tutup JST, status, toko, kategori, judul]
 WIB = datetime.timezone(datetime.timedelta(hours=7))
@@ -47,7 +47,7 @@ isi = ',\n'.join(json.dumps(x, ensure_ascii=False) for x in lots)
 (WEB / 'data' / f'{RONDE}.json').write_text(f'[\n{isi}\n]\n')
 d = WEB / 'data' / 'ronde.json'
 semua = [x for x in json.loads(d.read_text()) if x['id'] != RONDE]
-semua.append({'id': RONDE, 'nama': NAMA, 'dataPer': sys.argv[4], 'barisFoto': baris})
+semua.append({'id': RONDE, 'nama': NAMA, 'dataPer': sys.argv[5], 'barisFoto': baris})
 semua.sort(key=lambda x: x['id'], reverse=True)
 d.write_text(json.dumps(semua, ensure_ascii=False, indent=1) + '\n')
 print(len(lots), no, {v: sum(x['verdict'] == v for x in lots) for v in {x['verdict'] for x in lots}})
