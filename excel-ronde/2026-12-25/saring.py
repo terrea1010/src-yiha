@@ -8,17 +8,17 @@ HARGA = json.loads(pathlib.Path("excel-ronde/2026-12-25/harga-25des-1040.json").
 DATA = pathlib.Path("web/data/2026-12-25.json")
 
 # Feedback user
-OKE = "k1256778645 g1256785378 j1256716714 d1256783801".split()
+OKE = "d1257267396 k1256778645 g1256785378 j1256716714 d1256783801".split()
 WL = """f1257407747 v1257409704 d1256984041 k1256983358 l1256986147 x1257400330 s1257415767
-k1257275364 g1257289610""".split()
-TOLAK = """1256450304 s1257292734 p1244527799 q1254957226 e1247337807 o1257295967 n1257238647 m1241446625
+k1257275364 g1257289610 d1257261325""".split()
+TOLAK = """1257247968 1256450304 s1257292734 p1244527799 q1254957226 e1247337807 o1257295967 n1257238647 m1241446625
 g1246385977 b1253090933 q1253096561 w1253586621 t1257274285 s1256959270 c1257276340 s1256992012 g1257278060
 c1257281044 p1257289851 h1240931795 e1257153229 x1256891840 j1257423209 s1257291647 g1256677718 m1257142354
 u1256792552 q1257279120 e1257287580 x1256772073 g1242368736 s1256788350 p1256771095 m1253342265 k1257292805
 k1245919927""".split()
 
 # Borongan yang belum dinilai user: cuma ini yang isinya jelas bernilai
-BORONGAN = """t1257115953 1257247968 n1257264820 e1256696660 s1256720815 j1257219753 l1257284164
+BORONGAN = """t1257115953 n1257264820 e1256696660 s1256720815 j1257219753 l1257284164
 d1257267396 p1241207461 s1256773647""".split()
 
 # Satuan dan TAG yang gugur: dial/kaca/crown/strap rusak, cuma kepala, ladies, atau open di atas harga laku
@@ -30,7 +30,7 @@ l1240635731 j1255095060 j1257294200 r1257282368 k1257391247 f1251128202 m1256781
 TURUN = {  # turun peringkat, alasannya sudah ada di catatan
     "n1257264820": "LOLOS", "k1257275364": "LOLOS", "m1257412426": "MUNGKIN",
     "t1257115953": "MUNGKIN", "e1256696660": "MUNGKIN", "s1256720815": "MUNGKIN", "j1257219753": "MUNGKIN",
-    "v1256778031": "LOLOS", "v1257281875": "MUNGKIN", "c1256335945": "MUNGKIN", "e1257292712": "MUNGKIN",
+    "d1257261325": "MUNGKIN", "v1256778031": "LOLOS", "v1257281875": "MUNGKIN", "c1256335945": "MUNGKIN", "e1257292712": "MUNGKIN",
     "g1257289610": "MUNGKIN",
 }
 
@@ -45,8 +45,7 @@ CATATAN = {
     "d1257267396": "10 Seiko: hero KS Hi-Beat, dial BERSIH pas dizoom, tapi cuma kepala dan belum dites. Ada Seiko 5 navy + rantai. Cuma 3-4 yang pria, sisanya ladies, jadi hitung harganya dari KS-nya aja. Rata-rata laku KS 5626 ¥36.014 (341 lot) ±¥340/jam",
     "v1256778031": "TAG 1000 ref 980.018N diver hitam, UKURAN BOYS, rantai two-tone utuh. Baterai habis. Rata-rata laku ¥19.200 (15 lot)",
     "m1257412426": "Technos Tiger Borazon auto dial tiger eye. Plating rantai banyak ngelupas, body lecet. Seller: goyang jalan. Rata-rata laku ¥7.752 (119 lot)",
-    "1257247968": "6 pcs. Hero dicek Lens: Casio Timber Cruiser TIC-100 ana-digi, dial bersih (rata-rata laku ¥11.349, 36 lot). Di judul nggak disebut modelnya. Citizen Crystal Seven gold-nya ada karat di pinggir dial. Belum dites jalan",
-    "d1257261325": "Revue Thommen Airspeed 6110004 (dicek Lens) pointer date auto, JALAN tapi ada bunyi lepas di dalam. Tanpa strap, foto dial cuma 1. Rata-rata laku ¥55.421 (24 lot)",
+    "d1257261325": "Revue Thommen Airspeed 6110004 (dicek Lens) pointer date auto, JALAN tapi jarumnya udah JELEK dan ada bunyi lepas di dalam. Tanpa strap → WL. Rata-rata laku ¥55.421 (24 lot)",
 }
 
 lots = json.loads(DATA.read_text())
