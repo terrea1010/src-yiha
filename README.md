@@ -41,7 +41,7 @@ Pembuat Excel ronde 23, 24, dan 25 Desember 2026. Ini arsip buat acuan format da
 
 ## Cara tarik data yang dipakai sekarang
 
-Ronde terbaru tidak pakai `search_brand.py`, tapi JavaScript yang dijalankan langsung di tab browser. Kodenya tidak pernah disimpan sebagai file. Alurnya:
+Ronde terbaru tidak pakai `search_brand.py`, tapi JavaScript yang dijalankan langsung di tab browser. Kodenya ada di `excel-ronde/2026-12-26/tarik.js` (isi `KEYWORD`, `LO`, `HI` dulu). Mulai ronde 26 Des hasilnya langsung ke web app lewat `rows.py` dan `build.py` di folder yang sama, tanpa Excel. Alurnya:
 
 1. Dari tab `auctions.yahoo.co.jp`, fetch `/search/search?p=<keyword>&auccat=23140&s1=end&o1=a&n=100&b=<offset>`.
 2. Parse `<script id="__NEXT_DATA__">`, ambil `props.pageProps.initialState.search.items.listing.items`.
