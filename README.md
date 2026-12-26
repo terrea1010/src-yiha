@@ -1,6 +1,22 @@
 # src-yiha
 
-Script sourcing jam vintage dari Yahoo! Auctions Japan. Ini salinan apa adanya, belum diubah jadi web app.
+Script sourcing jam vintage dari Yahoo! Auctions Japan. Script aslinya ada di `scripts/`, web app versi pertama ada di `web/`.
+
+## web/
+
+Halaman statis buat buka hasil ronde di HP: foto, saringan, hitung mundur jam tutup (WIB), dan feedback Oke / WL / Tolak plus komentar. Belum menarik data dari Yahoo, isinya dari Excel ronde.
+
+Dibuka lewat GitHub Pages: https://terrea1010.github.io/src-yiha/ (Settings > Pages > Deploy from a branch, folder `/ (root)`).
+
+Tambah ronde baru dari Excel:
+
+```
+python3 web/build.py "Screening Jumat 25 Des.xlsx" 2026-12-25 --nama "Jumat 25 Des" --data-per "24 Des 17:25"
+```
+
+Buka di komputer: `python3 -m http.server -d web`, lalu buka `http://localhost:8000`.
+
+Feedback: kalau dibuka sebagai Artifact di claude.ai, tersimpan online di koleksi `feedback` (ID dokumen = ID lot). Di tempat lain cuma tersimpan di browser yang dipakai.
 
 ## scripts/
 
@@ -25,7 +41,7 @@ Pembuat Excel ronde 23, 24, dan 25 Desember 2026. Ini arsip buat acuan format da
 
 ## Cara tarik data yang dipakai sekarang
 
-Ronde terbaru tidak pakai `search_brand.py`, tapi JavaScript yang dijalankan langsung di tab browser. Kodenya tidak pernah disimpan sebagai file. Alurnya:
+Ronde terbaru tidak pakai `search_brand.py`, tapi JavaScript yang dijalankan langsung di tab browser. Kodenya ada di `excel-ronde/2026-12-26/tarik.js` (isi `KEYWORD`, `LO`, `HI` dulu), dan `tarik_susulan.js` buat listing yang baru muncul sejak tarikan terakhir (tambah `SEJAK`). Hasil tarikan disaring pakai `saring_satuan.py` dan `saring_borongan.py`; kategori ladies ikut disaring karena jam kotak sering ditaruh di situ. Mulai ronde 26 Des hasilnya langsung ke web app lewat `rows.py` dan `build.py` di folder yang sama, tanpa Excel. Alurnya:
 
 1. Dari tab `auctions.yahoo.co.jp`, fetch `/search/search?p=<keyword>&auccat=23140&s1=end&o1=a&n=100&b=<offset>`.
 2. Parse `<script id="__NEXT_DATA__">`, ambil `props.pageProps.initialState.search.items.listing.items`.
