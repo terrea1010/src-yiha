@@ -1,8 +1,7 @@
-"""Rakit ronde 27 Des buat web app dari rows.py, harga.json, dan 4 screenshot lembar foto.
+"""Rakit ronde 27 Des buat web app dari rows.py, harga.json, dan screenshot lembar foto.
 
-python3 build.py lembar1.jpg lembar2.jpg lembar3.jpg lembar4.jpg "26 Des HH:MM"
-Lembar foto: 8 kolom x 5 baris sel 187x195 px pada viewport 1500x1000, urutan sama dengan ROWS.
-Jumlah lot di tiap lembar ada di ISI.
+python3 build.py lembar1.jpg ... lembar6.jpg "26 Des HH:MM"
+Lembar foto: 8 kolom x 5 baris sel 187x195 px pada viewport 1500x1000, urutan sesuai urutan_foto.json.
 """
 import datetime, json, pathlib, sys
 from PIL import Image, ImageOps
@@ -12,8 +11,7 @@ RONDE, NAMA = '2026-12-27', 'Minggu 27 Des'
 WEB = pathlib.Path(__file__).resolve().parents[2] / 'web'
 KOLOM, LEBAR, TINGGI = 10, 144, 151
 lembar = [Image.open(p).convert('RGB') for p in sys.argv[1:-1]]
-ISI = [40, 40, 40, 10]
-SEL = [(l, k) for l, isi in enumerate(ISI) for k in range(isi)]
+SEL = {i: divmod(n, 40) for n, i in enumerate(json.load(open('urutan_foto.json')))}
 harga = json.load(open('harga.json'))  # id: [harga, bid, tutup JST, status, toko, kategori, judul]
 WIB = datetime.timezone(datetime.timedelta(hours=7))
 
@@ -25,7 +23,7 @@ for n, (i, sheet, verdict, catatan) in enumerate(ROWS):
     assert t.date().isoformat() == RONDE, (i, t)
     if verdict == 'LOLOS ⭐':
         no += 1
-    l, sel = SEL[n]
+    l, sel = SEL[i]
     im = lembar[l]
     s = im.width / 1500
     k, r = sel % 8, sel // 8
