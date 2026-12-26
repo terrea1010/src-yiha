@@ -28,12 +28,12 @@ ROWS = [
 ('d1257166252', B, L, '5 Longines quartz pria, 2 di antaranya tanpa strap. Penjual bilang jalan, tapi belum dicek detail.'),
 ('s1257123620', B, L, '8 pcs: Omega Genève, Longines, 2 Tissot, Universal Genève, Movado Museum, Gucci, Bulova.'),
 ('n1256976707', B, L, '11 jam dress kotak: 2 Rado, 4 Seiko Dolce, sisanya campuran.'),
-('1257538235', B, L, 'Goldfeather, Royal Orient, Dior, dan kepala TAG 200m. 2 jalan.'),
+('1257538235', B, W, 'WL. Goldfeather, Royal Orient, Dior, dan kepala TAG yang di Lens cocok ke seri 6000. TAG-nya berkarat, bezel dan rantai hilang. 2 jalan.'),
 ('b1257256151', B, L, '7 jam mekanik, semuanya jalan.'),
 ('l1257173264', B, L, '5 Citizen Crystal Seven / Seven Star.'),
-('e1257143204', B, L, '5 Rado: DiaStar (dial kotor), keramik, model Golden Horse, dan 2 ladies.'),
+('e1257143204', B, L, '5 Rado: DiaStar (dial kotor), keramik, automatic day-date pria (di Lens mirip 625.7976.4, bukan Golden Horse), dan 2 ladies.'),
 ('k1257174176', B, L, '13 pcs: beberapa Seiko chrono / world time dan 2 Longines. Bid sudah 39.'),
-('l1257555666', B, L, 'Seiko Crown J15003E, Dolce 9521-5110, dan lainnya.'),
+('l1257555666', B, W, 'WL. Seiko Crown J15003E, Dolce 9521-5110, dan lainnya. Setelah dizoom, satu Dolce berbintik hijau dan dial Seiko Sports banyak baret.'),
 ('x1257542130', B, L, 'Sekitar 25 Seiko, ada Seikomatic Weekdater dan Skyliner.'),
 ('u1257557052', B, L, '10 Seiko, ada LM Special 5206-6060 dan beberapa dial gradasi biru.'),
 ('o1257146856', B, L, '11 pcs, isinya Seiko digital dan LK.'),
@@ -254,6 +254,21 @@ _CATATAN = {
 'l1257567248': 'Rata-rata laku L5.656.4 ¥55.840 (16 lot).',
 'g1257173575': 'Rata-rata laku L1.627.4 ¥26.867 (30 lot).',
 }
+_CATATAN.update({
+'1257522073': 'Rata-rata laku Laureato ¥513.603, tapi cuma 3 lot dan modelnya campur.',
+'j1257583952': 'Rata-rata laku Longines quartz kotak gold ¥13.763.',
+'b1256873175': 'Rata-rata laku satuan Balboa V ¥11.516.',
+'r1257564415': 'Lens cocok ke 167.005. Rata-rata laku ref itu ¥227.208 (6 lot).',
+'s1257544983': 'Rata-rata laku Speedmaster Triple Calendar ¥262.609 (158 lot, campur model).',
+'m1257288699': 'Rata-rata laku FC260X3T5/6 ¥44.309 (12 lot).',
+})
+# Lot yang jam utamanya cocok waktu dicek di Google Lens, 26 Des 17:05-17:35
+_LENS = '''g1257557980 v1257563501 g1257567368 s1257576336 w1257406457 r1256913266 1257276535 e1257423406
+h1256987191 o1257168259 s1257544983 g1257173575 l1257163245 c1257379374 m1257548360 m1257288699 j1257583952
+s1257557505 r1257674723 e1257546136 d1257166252 g1257546874 b1257531533 u1257557052 u1257557100 h1257084057
+l1257425133 x1257542130'''.split()
+for _i in _LENS:
+    _CATATAN[_i] = ('Lens cocok. ' + _CATATAN.get(_i, '')).strip()
 _BINTANG = [r for r in ROWS if r[2] == X]
 _AWAL = ['g1257557980', '1257522073', 'm1257427479', 'l1257567248', 'f1257557677', 'v1257563501', 'o1257036716', 'g1257567368']
 _BINTANG.sort(key=lambda r: _AWAL.index(r[0]) if r[0] in _AWAL else 99)
