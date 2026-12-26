@@ -140,6 +140,11 @@ ROWS = [
     ('l1257434921', S, W, 'BARU. WL. Rado Golden Horse automatic dial silver. Mati, rantai melar.'),
     ('p1257121778', S, W, 'BARU. WL. Omega De Ville quartz kotak gold, 31 mm. Jalan tapi telat, dial ada noda di pojok, strap bukan ori.'),
     ('o1256985861', S, W, 'BARU. WL. Revue Thommen skeleton manual gold, 25 mm, jalan kalau digoyang. Ukurannya kecil, bid sudah ramai.'),
+    ('n1221058741', B, L, 'BARU, temuan lo. 7 Credor quartz pria + ladies: oval dial hitam, 2 kotak segi delapan two-tone, 2 tipis bulat, 2 ladies. Bukan emas solid: caseback yang kebaca tulisannya steel + 18K. Semua mati (baterai habis), strap kulit sudah diganti sintetis. Relist, belum ada bid. Harga per 15:00.'),
+    ('p1126329835', B, W, 'BARU. WL. 10 Longines manual + quartz: sekitar 5 pria termasuk 1 kotak, sisanya ladies. Sebagian jalan, kata penjual ada yang kondisinya kurang. Buka ¥120.000, belum ada bid. Harga per 15:00.'),
+    ('s1246993948', B, W, 'BARU. WL. 42 Seiko, mayoritas pria: LM 5606, beberapa chrono quartz, dial oranye, hijau, ungu, dan biru. Belum dites, beberapa kepala doang. Buka ¥187.000 (sekitar ¥4.450 per jam), belum ada bid. Harga per 15:00.'),
+    ('e1257034846', B, W, 'BARU. WL. 30 jam, mayoritas Seiko: beberapa quartz pria day-date dan 1 LCD, sekitar separuhnya ladies. Belum dites, ada yang kepala doang. Harga per 15:00.'),
+    ('g1257554219', B, W, 'BARU. WL. Campuran besar: Citizen dan Seiko automatic vintage pria (1 dial salmon), Seiko kotak gold, sisanya banyak ladies dan fashion. Belum dites. Harga per 15:00.'),
 ]
 if __name__ == '__main__':
     ids = [r[0] for r in ROWS]; assert len(ids) == len(set(ids)); print(len(ids), ' '.join(ids))
