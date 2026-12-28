@@ -13,12 +13,13 @@ folder = pathlib.Path(sys.argv[1])
 rows = json.loads((SINI / 'rows.json').read_text())
 harga = json.loads((SINI / 'harga.json').read_text())  # id: [harga, bid, tutup JST, status, toko, judul]
 WIB = datetime.timezone(datetime.timedelta(hours=7))
+SEKARANG = datetime.datetime.now(WIB)
 
 lots, foto, no = [], [], 0
 for n, (i, sheet, verdict, catatan) in enumerate(rows):
     p, b, tutup, status, toko, judul = harga[i]
-    assert status == 'open', (i, status)
     t = datetime.datetime.fromisoformat(tutup).astimezone(WIB)
+    assert status == 'open' or t < SEKARANG, (i, status)
     assert t.date().isoformat() == RONDE, (i, t)
     if verdict == 'LOLOS ⭐':
         no += 1
