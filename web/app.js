@@ -3,11 +3,17 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const V = ['LOLOS ⭐', 'LOLOS', 'MUNGKIN', 'TOLAK nyaris'];
 const JENIS = ['Pilihan', 'Semua', 'Borongan', 'Satuan', 'TAG & chrono'];
+// Ronde mode merek: tombol atas = nama merek, isinya semua satuan tanpa saringan + borongan yang memuat merek itu
+const MEREK = ['Baume & Mercier', 'Oris', 'TAG Heuer', 'Omega', 'Maurice Lacroix', 'Hamilton', 'Tissot', 'Movado', 'Bulova', 'Bucherer', 'Marathon', 'Yema', 'Rado', 'Mido', 'Raymond Weil', 'Eterna', 'Longines', 'Zodiac', 'Vulcain', 'Corum', 'Revue Thommen', 'Frederique Constant', 'Milus', 'Eska'];
+const TIPE = { '': () => true, Satuan: l => l.sheet === 'Satuan', Borongan: l => l.sheet === 'Borongan', 'Ada bid': l => l.bid > 0, 'Bid 0': l => !l.bid };
+const PER_LAYAR = 60, GAMBAR = 'https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/';
 const NILAI = { oke: 'Oke', wl: 'WL', tolak: 'Tolak' };
 const KUNCI = 'sourcing-feedback';
 const jamWib = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
 
-let ronde = [], lots = [], jenis = 'Pilihan', verdict = '';
+let ronde = [], lots = [], jenis = 'Pilihan', verdict = '', batas = PER_LAYAR;
+const rondeIni = () => ronde.find(x => x.id === $('ronde').value);
+const modeMerek = () => rondeIni()?.mode === 'merek';
 // Feedback per lot: { status, komentar, ronde, judul, diubah }
 let feedback = {};
 const tertunda = new Set(), jeda = {}, sedang = {}, gagal = new Set();
@@ -103,19 +109,20 @@ function detak() {
 
 // Semua foto satu ronde ada di satu lembar, 10 per baris
 function foto(l) {
+  if (l.gambar) return '';
   if (l.foto == null) return '';
-  const r = ronde.find(x => x.id === $('ronde').value), i = Number(l.foto), y = r.barisFoto - 1;
+  const r = rondeIni(), i = Number(l.foto), y = r.barisFoto - 1;
   return `background-image:url('foto/${esc(r.id)}.jpg?v=${encodeURIComponent(r.dataPer)}');background-size:1000% ${r.barisFoto * 100}%;background-position:${i % 10 / 9 * 100}% ${y ? Math.floor(i / 10) / y * 100 : 0}%`;
 }
 
 function kartu(l) {
   const f = feedback[l.id] || {}, mati = siap ? '' : 'disabled', url = 'https://auctions.yahoo.co.jp/jp/auction/' + l.id;
   return `<article data-id="${esc(l.id)}">
-<a href="${esc(url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="foto" style="${foto(l)}"></span></a>
-<div><p class="atas"><b>${esc(l.verdict)}</b><span>${esc(l.sheet)}</span></p>
+<a href="${esc(url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="foto" style="${foto(l)}">${l.gambar ? `<img src="${esc(GAMBAR + l.gambar)}?w=300&amp;h=300&amp;up=0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span></a>
+<div><p class="atas"><b>${esc(l.verdict || l.merek.join(', '))}</b><span>${esc(l.sheet)}</span></p>
 <p class="harga">¥${Number(l.harga).toLocaleString('id-ID')} <small>${Number(l.bid)} bid</small></p>
 <p class="sisa"></p><p class="meta">Tutup ${esc(jamWib.format(new Date(l.tutup)))} WIB</p><p class="meta">Seller ${esc(l.seller.toLowerCase())}</p></div>
-<p class="penuh">${esc(l.catatan)}</p>
+${l.catatan ? `<p class="penuh">${esc(l.catatan)}</p>` : ''}
 <p class="penuh judul" lang="ja">${esc(l.judul)}</p>
 <div class="aksi">${Object.entries(NILAI).map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${f.status === k}" ${mati}>${n}</button>`).join('')}<a href="${esc(url)}" target="_blank" rel="noopener">Yahoo</a></div>
 <textarea id="k-${esc(l.id)}" rows="1" placeholder="Komentar" aria-label="Komentar" ${mati}>${esc(f.komentar)}</textarea>
@@ -134,28 +141,49 @@ function segarkan(el) {
 
 function gambar() {
   const q = $('cari').value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean), n = $('nilai').value;
-  // Jumlah di tombol verdict mengikuti saringan lain
-  const dasar = lots.filter(l => {
-    if (jenis === 'Pilihan' ? !l.pilihan : jenis !== 'Semua' && l.sheet !== jenis) return false;
+  const mm = modeMerek(), maks = mm ? Number($('maks').value) : 0;
+  for (const id of ['maks', 'ukuran']) $(id).hidden = !mm;
+  // Jumlah di tombol mengikuti saringan lain
+  const saring = l => {
+    if (maks && l.harga > maks) return false;
+    if (mm && $('ukuran').value && l.ladies) return false;
+    if (!mm && (jenis === 'Pilihan' ? !l.pilihan : jenis !== 'Semua' && l.sheet !== jenis)) return false;
     if ($('buka').checked && sisa(l).tutup) return false;
     const s = feedback[l.id]?.status || '';
     if (n && (n === 'belum' ? s : s !== n)) return false;
     const teks = `${l.id} ${l.judul} ${l.catatan}`.normalize('NFKC').toLowerCase();
     return q.every(k => teks.includes(k));
-  });
+  };
+  const cocok = lots.filter(saring);
+  const dasar = mm && MEREK.includes(jenis) ? cocok.filter(l => l.merek.includes(jenis)) : mm && jenis === 'Borongan' ? cocok.filter(l => l.sheet === 'Borongan') : cocok;
   const tombol = (nilai, label, aktif) => `<button type="button" data-n="${esc(nilai)}" aria-pressed="${aktif}">${esc(label)}</button>`;
-  $('jenis').innerHTML = JENIS.map(j => tombol(j, j, j === jenis)).join('');
-  $('verdict').innerHTML = [['', 'Semua'], ...V.map(v => [v, v])]
-    .map(([v, t]) => tombol(v, `${t} ${dasar.filter(l => !v || l.verdict === v).length}`, v === verdict)).join('');
+  const isi = (x, daftar) => { if ($(x).innerHTML !== daftar) $(x).innerHTML = daftar; };
+  if (mm) {
+    const hitung = {};
+    cocok.forEach(l => l.merek.forEach(m => { hitung[m] = (hitung[m] || 0) + 1; }));
+    isi('jenis', MEREK.map(m => tombol(m, `${m} ${hitung[m] || 0}`, m === jenis)).join('')
+      + tombol('Borongan', `Semua borongan ${cocok.filter(l => l.sheet === 'Borongan').length}`, jenis === 'Borongan') + tombol('Semua', `Semua ${cocok.length}`, jenis === 'Semua'));
+    isi('verdict', Object.entries(TIPE).filter(([t]) => jenis !== 'Borongan' || !['Satuan', 'Borongan'].includes(t))
+      .map(([t, f]) => tombol(t, `${t || 'Semua'} ${dasar.filter(f).length}`, t === verdict)).join(''));
+  } else {
+    isi('jenis', JENIS.map(j => tombol(j, j, j === jenis)).join(''));
+    isi('verdict', [['', 'Semua'], ...V.map(v => [v, v])]
+      .map(([v, t]) => tombol(v, `${t} ${dasar.filter(l => !v || l.verdict === v).length}`, v === verdict)).join(''));
+  }
 
   const tutup = (a, b) => a.tutup.localeCompare(b.tutup);
   const urut = {
     tutup, verdict: (a, b) => V.indexOf(a.verdict) - V.indexOf(b.verdict) || tutup(a, b),
     murah: (a, b) => a.harga - b.harga, bid: (a, b) => b.bid - a.bid,
   }[$('urut').value];
-  const hasil = dasar.filter(l => !verdict || l.verdict === verdict).sort(urut);
-  $('jumlah').textContent = `${hasil.length} lot`;
-  $('daftar').innerHTML = hasil.map(kartu).join('') || '<p>Nggak ada lot yang cocok. Coba longgarin saringannya.</p>';
+  const borongan = l => l.sheet === 'Borongan' ? 0 : 1;
+  const hasil = dasar.filter(mm ? TIPE[verdict] : l => !verdict || l.verdict === verdict)
+    .sort(mm ? (a, b) => borongan(a) - borongan(b) || urut(a, b) : urut);
+  const layar = mm ? hasil.slice(0, batas) : hasil;
+  $('jumlah').textContent = `${hasil.length} lot` + (mm && hasil.some(l => !borongan(l)) && jenis !== 'Borongan' ? ', borongan ditaruh paling atas' : '');
+  $('lagi').hidden = layar.length === hasil.length;
+  $('lagi').textContent = `Tampilin ${Math.min(PER_LAYAR, hasil.length - layar.length)} lagi (sisa ${hasil.length - layar.length})`;
+  $('daftar').innerHTML = layar.map(kartu).join('') || (mm && jenis !== 'Semua' && !lots.some(l => l.merek.includes(jenis) || l.sheet === jenis) ? `<p>Nggak ada lot ${esc(jenis)} yang tutup di ronde ini.</p>` : '<p>Nggak ada lot yang cocok. Coba longgarin saringannya.</p>');
   document.querySelectorAll('article').forEach(segarkan);
   detak();
 }
@@ -166,6 +194,9 @@ async function muat() {
   const jawab = await fetch(`data/${r.id}.json?v=${encodeURIComponent(r.dataPer)}`);
   if (!jawab.ok) throw Error(jawab.status);
   lots = await jawab.json();
+  verdict = '';
+  batas = PER_LAYAR;
+  if (modeMerek() !== [...MEREK, 'Borongan'].includes(jenis)) jenis = modeMerek() ? MEREK[0] : 'Pilihan';
   $('info').textContent = `Harga dan bid per ${r.dataPer} WIB, cek lagi di Yahoo sebelum bid`;
   gambar();
 }
@@ -173,18 +204,21 @@ const gagalMuat = () => { $('daftar').innerHTML = '<p>Data ronde gagal dimuat. C
 
 /* ---------- interaksi ---------- */
 
-for (const [id, set] of [['jenis', v => { jenis = v; }], ['verdict', v => { verdict = v; }]])
+for (const [id, set] of [['jenis', v => { jenis = v; if (modeMerek()) verdict = ''; }], ['verdict', v => { verdict = v; }]])
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     const geser = $(id).scrollLeft;
     set(b.dataset.n);
+    batas = PER_LAYAR;
     gambar();
     $(id).scrollLeft = geser;
     if ($('bar').getBoundingClientRect().top <= 0) document.querySelector('main').scrollIntoView();
   });
-for (const id of ['nilai', 'urut', 'buka']) $(id).addEventListener('change', gambar);
-$('cari').addEventListener('input', gambar);
+const ulang = () => { batas = PER_LAYAR; gambar(); };
+for (const id of ['nilai', 'urut', 'buka', 'maks', 'ukuran']) $(id).addEventListener('change', ulang);
+$('cari').addEventListener('input', ulang);
+$('lagi').addEventListener('click', () => { batas += PER_LAYAR; gambar(); });
 $('ronde').addEventListener('change', () => muat().catch(gagalMuat));
 
 $('daftar').addEventListener('click', e => {

@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Daftar lot lelang jam vintage per ronde, dengan foto, harga, hitung mundur jam tutup dan catatan. Lot bisa disaring per jenis dan verdict, dicari, lalu dinilai Oke, WL atau Tolak dengan komentar. Tampilan putih dengan header biru dan aksen merah, dibuat buat layar HP. Auction watchlist, screening board.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2027-01-01">
 </head>
 <body>
 <header>
@@ -39,10 +39,22 @@
       <option value="murah">Harga termurah</option>
       <option value="bid">Bid terbanyak</option>
     </select>
+    <select id="maks" aria-label="Harga maksimal" hidden>
+      <option value="">Semua harga</option>
+      <option value="10000">Sampai ¥10.000</option>
+      <option value="25000">Sampai ¥25.000</option>
+      <option value="50000">Sampai ¥50.000</option>
+      <option value="100000">Sampai ¥100.000</option>
+    </select>
+    <select id="ukuran" aria-label="Ladies" hidden>
+      <option value="">Termasuk ladies</option>
+      <option value="tanpa">Tanpa ladies</option>
+    </select>
   </div>
   <label class="cek"><input id="buka" type="checkbox" checked> Sembunyiin yang sudah tutup</label>
   <p id="jumlah" aria-live="polite"></p>
   <div id="daftar"><p>Memuat lot…</p></div>
+  <button id="lagi" type="button" hidden></button>
 </main>
 <footer>
   <div class="wrap">
@@ -51,6 +63,6 @@
     <textarea id="hasil" readonly hidden aria-label="Teks feedback"></textarea>
   </div>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=2027-01-01"></script>
 </body>
 </html>
