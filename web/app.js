@@ -4,7 +4,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const V = ['LOLOS ⭐', 'LOLOS', 'MUNGKIN', 'TOLAK nyaris'];
 const JENIS = ['Pilihan', 'Semua', 'Borongan', 'Satuan', 'TAG & chrono'];
 // Ronde mode merek: tombol atas = nama merek, isinya semua satuan tanpa saringan + borongan yang memuat merek itu
-const MEREK = ['Baume & Mercier', 'Oris', 'TAG Heuer', 'Omega', 'Maurice Lacroix', 'Hamilton', 'Tissot', 'Movado', 'Bulova', 'Bucherer', 'Marathon', 'Yema', 'Rado', 'Mido', 'Raymond Weil', 'Eterna', 'Longines', 'Zodiac', 'Vulcain', 'Corum', 'Revue Thommen', 'Frederique Constant', 'Milus', 'Eska'];
+const MEREK = ['Baume & Mercier', 'Oris', 'TAG Heuer', 'Omega', 'Maurice Lacroix', 'Hamilton', 'Tissot', 'Movado', 'Bulova', 'Bucherer', 'Marathon', 'Yema', 'Rado', 'Mido', 'Raymond Weil', 'Eterna', 'Longines', 'Zodiac', 'Vulcain', 'Corum', 'Revue Thommen', 'Frederique Constant', 'Milus', 'Eska', 'Juvenia'];
 const TIPE = { '': () => true, Satuan: l => l.sheet === 'Satuan', Borongan: l => l.sheet === 'Borongan', 'Ada bid': l => l.bid > 0, 'Bid 0': l => !l.bid };
 // Borongan yang memuat nama merek tapi gugur di aturan borongan cuma muncul di tombol mereknya
 const LUAR = 'Di luar aturan', lolos = l => l.sheet === 'Borongan' && l.verdict !== LUAR;
@@ -16,6 +16,8 @@ const jamWib = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short'
 let ronde = [], lots = [], jenis = 'Pilihan', verdict = '', batas = PER_LAYAR;
 const rondeIni = () => ronde.find(x => x.id === $('ronde').value);
 const modeMerek = () => rondeIni()?.mode === 'merek';
+// Juvenia baru ikut dicari mulai ronde 2 Jan, jadi tombolnya nggak muncul di ronde sebelumnya
+const merekRonde = () => MEREK.filter(m => m !== 'Juvenia' || rondeIni().id >= '2027-01-02');
 // Feedback per lot: { status, komentar, ronde, judul, diubah }
 let feedback = {};
 const tertunda = new Set(), jeda = {}, sedang = {}, gagal = new Set();
@@ -162,7 +164,7 @@ function gambar() {
   if (mm) {
     const hitung = {};
     cocok.forEach(l => l.merek.forEach(m => { hitung[m] = (hitung[m] || 0) + 1; }));
-    isi('jenis', MEREK.map(m => tombol(m, `${m} ${hitung[m] || 0}`, m === jenis)).join('')
+    isi('jenis', merekRonde().map(m => tombol(m, `${m} ${hitung[m] || 0}`, m === jenis)).join('')
       + tombol('Borongan', `Semua borongan ${cocok.filter(lolos).length}`, jenis === 'Borongan') + tombol('Semua', `Semua ${cocok.length}`, jenis === 'Semua'));
     isi('verdict', Object.entries(TIPE).filter(([t]) => jenis !== 'Borongan' || !['Satuan', 'Borongan'].includes(t))
       .map(([t, f]) => tombol(t, `${t || 'Semua'} ${dasar.filter(f).length}`, t === verdict)).join(''));
@@ -199,7 +201,7 @@ async function muat() {
   lots = await jawab.json();
   verdict = '';
   batas = PER_LAYAR;
-  if (modeMerek() !== [...MEREK, 'Borongan'].includes(jenis)) jenis = modeMerek() ? MEREK[0] : 'Pilihan';
+  if (modeMerek() !== [...merekRonde(), 'Borongan'].includes(jenis)) jenis = modeMerek() ? MEREK[0] : 'Pilihan';
   $('info').textContent = `Harga dan bid per ${r.dataPer} WIB, cek lagi di Yahoo sebelum bid`;
   gambar();
 }
