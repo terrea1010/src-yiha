@@ -19,6 +19,7 @@ LEPAS=(r'時計広告|広告!|純正部品|稀少品.*部品|長期保管品.*(?
 def part(t,k):
     n=norm(t)
     if re.search(KAT,k.split('>')[0]): return 'kategori'
+    if re.search('パーツ|付属品|ベルト、',k.split('>')[-1]) and re.search('ベルト|ブレス|BRACELET|バンド|コマ|駒|クロコ|ゼンマイ|カ-フ|ストラップ|リューズ|冊子|針一式|箱|BOX|記章|ムーブメント|ボタン|宝石広場|ギャランティ|尾錠|文字盤',n): return 'subkategori'
     if re.search(PART,n): return 'judul'
     if re.search(LEPAS,n): return 'lepas' if re.search('広告|冊子|(?:証明書|保証書|カード).{0,16}[№#]|純正部品|長期保管品',n) or not re.search(r'稼[働動]|自動巻|手巻|クォーツ|クオーツ|ジャンク|不動|動作|箱説|レディース 腕時計(?!用)|\d\dMM 腕時計|クロノグラフ',n) else None
     if re.search(JAM,n): return
