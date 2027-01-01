@@ -125,7 +125,7 @@ F={
 69:('L','Mido Multifort 1930an hitam, bezel oktagon, sudah OH dan JALAN, dial patina hijau. Rata-rata laku sejenis ¥74.050 (2 lot)'),
 71:('L','Studio Vulcain manual gold dial bersih, JALAN'),72:('L','Raymond Weil Othello dial hitam + rantai gold. Mati'),
 73:('LS','Raymond Weil Parsifal 2841 auto Romawi, JALAN, rantai ORI, kaca bersih. Harga laku ref ini nggak ketemu di Yahoo'),
-74:('L','Maurice Lacroix triple calendar moonphase auto. Rata-rata laku ¥127.825 (5 lot), bid udah rame'),
+74:('M','Maurice Lacroix triple calendar moonphase auto. Rata-rata laku ¥127.825 (5 lot), harga udah naik ke ¥70 ribuan → WL'),
 86:('LS','Technos Tiger Borazon auto dial tiger eye + rantai gold. Seller: goyang jalan, body ada lecet dan kelupas. Rata-rata laku ¥7.752 (119 lot)'),
 87:('LS','Revue Thommen Airspeed pointer date navy auto, JALAN tapi ada bunyi lepas di dalam. Tanpa strap. Rata-rata laku ¥55.421 (24 lot)'),
 88:('M','Gruen auto abu 34 mm, kaca retak → WL'),

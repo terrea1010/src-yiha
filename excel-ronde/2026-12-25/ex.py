@@ -5,9 +5,10 @@ from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.drawing.image import Image as XI
 from collections import Counter
 from rows import B,F,TOP
+from rows_malam import G
 M=json.load(open('meta.json'));H=json.load(open('hist.json'))
 T='/tmp/claude-tool-results/eb306aaa-9b63-5f54-a492-2764808f957c/mcp-remote-devices-blob-'
-S=[T+x+'.jpg' for x in ('1798107549531-ei0uzv-c50f6d04','1798107549532-350kj9-4d3f2b12','1798107549532-i0bz9k-eb6e08ad','1798107551179-qj734q-e84ac9bd','1798107551179-4kkv9r-84ac2e51',sys.argv[1])]
+S=[T+x+'.jpg' for x in ('1798107549531-ei0uzv-c50f6d04','1798107549532-350kj9-4d3f2b12','1798107549532-i0bz9k-eb6e08ad','1798107551179-qj734q-e84ac9bd','1798107551179-4kkv9r-84ac2e51','1798107573014-bbxrin-a0d1a58b','1798123445209-5yzuib-6e2041da')]
 im=[Image.open(p).convert('RGB') for p in S];assert all(i.size==(1024,768) for i in im)
 O=['LOLOS ⭐','LOLOS','MUNGKIN','TOLAK nyaris']
 VV={'LS':O[0],'L':O[1],'M':O[2],'K':O[2],'T':O[3]}
@@ -15,8 +16,10 @@ TAG=set(['F101','F103','F104','F105','F106','F107','F111','F112','F113','F115','
 rows={'P':[],'B':[],'S':[],'T':[]};rel=0;seen=set()
 rp=lambda n:f'{n:,.0f}'.replace(',','.')
 for k,(c,i,t,p,b,e,st) in enumerate(M):
-    v,note=(B if c[0]=='B' else F)[int(c[1:])]
-    s='B' if c[0]=='B' else 'T' if c in TAG else 'S'
+    if c=='F120':continue  # dibatalkan seller
+    v,note=(B if c[0]=='B' else F if c[0]=='F' else G)[int(c[1:])]
+    s='B' if c[0]=='B' or (c[0]=='G' and int(c[1:])<10) else 'T' if c in TAG or c in('G14','G21','G25') else 'S'
+    if c[0]=='G':note='BARU. '+note;k=210+int(c[1:])
     n=unicodedata.normalize('NFKC',t).upper()
     kat={'B':'まとめ','S':'Satuan','T':'TAG/chrono'}[s]
     if v=='K':kat='まとめ kiloan';note+='; gambling, cuma lapisan atas yang kelihatan'
@@ -57,7 +60,7 @@ for s,nm in(('P','Pilihan terkuat'),('B','Borongan'),('S','Satuan'),('T','TAG & 
     ws.freeze_panes='D2';ws.auto_filter.ref=ws.dimensions
     print(nm,len(R),dict(Counter(r[0] for r in R)))
     for r in R if s=='P' else []:print(r[10],r[5][5:16],r[3],r[4],r[2],r[7][:400])
-wb.save('/home/user/w/s/Screening Jumat 25 Des.xlsx')
+wb.save('/home/user/w/s/Screening Jumat 25 Des (update malam).xlsx')
 from PIL import ImageDraw
 A=rows["P"]+[r for x in "BST" for r in rows[x] if r[10] not in TOP][::6]
 ck=Image.new("RGB",(144*10,166*5),"white")
