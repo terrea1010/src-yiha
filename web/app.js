@@ -143,11 +143,10 @@ function segarkan(el) {
 
 function gambar() {
   const q = $('cari').value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean), n = $('nilai').value;
-  const mm = modeMerek(), maks = mm ? Number($('maks').value) : 0;
-  for (const id of ['maks', 'ukuran']) $(id).hidden = !mm;
+  const mm = modeMerek();
+  $('ukuran').hidden = !mm;
   // Jumlah di tombol mengikuti saringan lain
   const saring = l => {
-    if (maks && l.harga > maks) return false;
     if (mm && $('ukuran').value && l.ladies) return false;
     if (!mm && (jenis === 'Pilihan' ? !l.pilihan : jenis !== 'Semua' && l.sheet !== jenis)) return false;
     if ($('buka').checked && sisa(l).tutup) return false;
@@ -176,13 +175,15 @@ function gambar() {
   const tutup = (a, b) => a.tutup.localeCompare(b.tutup);
   const urut = {
     tutup, verdict: (a, b) => V.indexOf(a.verdict) - V.indexOf(b.verdict) || tutup(a, b),
-    murah: (a, b) => a.harga - b.harga, bid: (a, b) => b.bid - a.bid,
+    murah: (a, b) => a.harga - b.harga || tutup(a, b), mahal: (a, b) => b.harga - a.harga || tutup(a, b), bid: (a, b) => b.bid - a.bid || tutup(a, b),
   }[$('urut').value];
+  // Urut harga harus murni harga, jadi borongan nggak diangkat ke atas
+  const angkat = mm && !['murah', 'mahal'].includes($('urut').value);
   const borongan = l => lolos(l) ? 0 : l.sheet === 'Borongan' ? 1 : 2;
   const hasil = dasar.filter(mm ? TIPE[verdict] : l => !verdict || l.verdict === verdict)
-    .sort(mm ? (a, b) => borongan(a) - borongan(b) || urut(a, b) : urut);
+    .sort(angkat ? (a, b) => borongan(a) - borongan(b) || urut(a, b) : urut);
   const layar = mm ? hasil.slice(0, batas) : hasil;
-  $('jumlah').textContent = `${hasil.length} lot` + (mm && hasil.some(l => borongan(l) < 2) && jenis !== 'Borongan' ? ', borongan ditaruh paling atas' : '');
+  $('jumlah').textContent = `${hasil.length} lot` + (angkat && hasil.some(l => borongan(l) < 2) && jenis !== 'Borongan' ? ', borongan ditaruh paling atas' : '');
   $('lagi').hidden = layar.length === hasil.length;
   $('lagi').textContent = `Tampilin ${Math.min(PER_LAYAR, hasil.length - layar.length)} lagi (sisa ${hasil.length - layar.length})`;
   $('daftar').innerHTML = layar.map(kartu).join('') || (mm && jenis !== 'Semua' && !lots.some(l => l.merek.includes(jenis) || l.sheet === jenis) ? `<p>Nggak ada lot ${esc(jenis)} yang tutup di ronde ini.</p>` : '<p>Nggak ada lot yang cocok. Coba longgarin saringannya.</p>');
@@ -218,7 +219,7 @@ for (const [id, set] of [['jenis', v => { jenis = v; if (modeMerek()) verdict = 
     if ($('bar').getBoundingClientRect().top <= 0) document.querySelector('main').scrollIntoView();
   });
 const ulang = () => { batas = PER_LAYAR; gambar(); };
-for (const id of ['nilai', 'urut', 'buka', 'maks', 'ukuran']) $(id).addEventListener('change', ulang);
+for (const id of ['nilai', 'urut', 'buka', 'ukuran']) $(id).addEventListener('change', ulang);
 $('cari').addEventListener('input', ulang);
 $('lagi').addEventListener('click', () => { batas += PER_LAYAR; gambar(); });
 $('ronde').addEventListener('change', () => muat().catch(gagalMuat));
