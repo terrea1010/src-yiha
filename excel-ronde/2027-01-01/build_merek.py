@@ -13,8 +13,8 @@ def lot(i,h,v,**k):
     assert t.date().isoformat()==RONDE,(i,t)
     return {'id':i,'pilihan':0,'verdict':'','merek':h,'tutup':t.strftime('%Y-%m-%dT%H:%M:00+07:00'),'harga':v[1],'bid':v[2],'seller':('Store' if v[4] else 'Individu')+(', harga pas' if v[8] else ''),'catatan':'','judul':re.sub(r'\s+',' ',v[0]).strip(),'gambar':gbr(v[5]),'sheet':'Satuan',**k}
 bor={}
-if os.path.exists('bor_ok.txt'):
-    for l in open('bor_ok.txt'):
+for f in ('bor_ok.txt','bor_luar.txt'):
+    for l in open(f):
         if l.strip(): a=l.rstrip('\n').split('|');bor[a[0]]=a
 out=[]
 for i,(_,vd,c,*m) in bor.items():

@@ -6,6 +6,8 @@ const JENIS = ['Pilihan', 'Semua', 'Borongan', 'Satuan', 'TAG & chrono'];
 // Ronde mode merek: tombol atas = nama merek, isinya semua satuan tanpa saringan + borongan yang memuat merek itu
 const MEREK = ['Baume & Mercier', 'Oris', 'TAG Heuer', 'Omega', 'Maurice Lacroix', 'Hamilton', 'Tissot', 'Movado', 'Bulova', 'Bucherer', 'Marathon', 'Yema', 'Rado', 'Mido', 'Raymond Weil', 'Eterna', 'Longines', 'Zodiac', 'Vulcain', 'Corum', 'Revue Thommen', 'Frederique Constant', 'Milus', 'Eska'];
 const TIPE = { '': () => true, Satuan: l => l.sheet === 'Satuan', Borongan: l => l.sheet === 'Borongan', 'Ada bid': l => l.bid > 0, 'Bid 0': l => !l.bid };
+// Borongan yang memuat nama merek tapi gugur di aturan borongan cuma muncul di tombol mereknya
+const LUAR = 'Di luar aturan', lolos = l => l.sheet === 'Borongan' && l.verdict !== LUAR;
 const PER_LAYAR = 60, GAMBAR = 'https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/';
 const NILAI = { oke: 'Oke', wl: 'WL', tolak: 'Tolak' };
 const KUNCI = 'sourcing-feedback';
@@ -155,14 +157,14 @@ function gambar() {
     return q.every(k => teks.includes(k));
   };
   const cocok = lots.filter(saring);
-  const dasar = mm && MEREK.includes(jenis) ? cocok.filter(l => l.merek.includes(jenis)) : mm && jenis === 'Borongan' ? cocok.filter(l => l.sheet === 'Borongan') : cocok;
+  const dasar = mm && MEREK.includes(jenis) ? cocok.filter(l => l.merek.includes(jenis)) : mm && jenis === 'Borongan' ? cocok.filter(lolos) : cocok;
   const tombol = (nilai, label, aktif) => `<button type="button" data-n="${esc(nilai)}" aria-pressed="${aktif}">${esc(label)}</button>`;
   const isi = (x, daftar) => { if ($(x).innerHTML !== daftar) $(x).innerHTML = daftar; };
   if (mm) {
     const hitung = {};
     cocok.forEach(l => l.merek.forEach(m => { hitung[m] = (hitung[m] || 0) + 1; }));
     isi('jenis', MEREK.map(m => tombol(m, `${m} ${hitung[m] || 0}`, m === jenis)).join('')
-      + tombol('Borongan', `Semua borongan ${cocok.filter(l => l.sheet === 'Borongan').length}`, jenis === 'Borongan') + tombol('Semua', `Semua ${cocok.length}`, jenis === 'Semua'));
+      + tombol('Borongan', `Semua borongan ${cocok.filter(lolos).length}`, jenis === 'Borongan') + tombol('Semua', `Semua ${cocok.length}`, jenis === 'Semua'));
     isi('verdict', Object.entries(TIPE).filter(([t]) => jenis !== 'Borongan' || !['Satuan', 'Borongan'].includes(t))
       .map(([t, f]) => tombol(t, `${t || 'Semua'} ${dasar.filter(f).length}`, t === verdict)).join(''));
   } else {
@@ -176,11 +178,11 @@ function gambar() {
     tutup, verdict: (a, b) => V.indexOf(a.verdict) - V.indexOf(b.verdict) || tutup(a, b),
     murah: (a, b) => a.harga - b.harga, bid: (a, b) => b.bid - a.bid,
   }[$('urut').value];
-  const borongan = l => l.sheet === 'Borongan' ? 0 : 1;
+  const borongan = l => lolos(l) ? 0 : l.sheet === 'Borongan' ? 1 : 2;
   const hasil = dasar.filter(mm ? TIPE[verdict] : l => !verdict || l.verdict === verdict)
     .sort(mm ? (a, b) => borongan(a) - borongan(b) || urut(a, b) : urut);
   const layar = mm ? hasil.slice(0, batas) : hasil;
-  $('jumlah').textContent = `${hasil.length} lot` + (mm && hasil.some(l => !borongan(l)) && jenis !== 'Borongan' ? ', borongan ditaruh paling atas' : '');
+  $('jumlah').textContent = `${hasil.length} lot` + (mm && hasil.some(l => borongan(l) < 2) && jenis !== 'Borongan' ? ', borongan ditaruh paling atas' : '');
   $('lagi').hidden = layar.length === hasil.length;
   $('lagi').textContent = `Tampilin ${Math.min(PER_LAYAR, hasil.length - layar.length)} lagi (sisa ${hasil.length - layar.length})`;
   $('daftar').innerHTML = layar.map(kartu).join('') || (mm && jenis !== 'Semua' && !lots.some(l => l.merek.includes(jenis) || l.sheet === jenis) ? `<p>Nggak ada lot ${esc(jenis)} yang tutup di ronde ini.</p>` : '<p>Nggak ada lot yang cocok. Coba longgarin saringannya.</p>');
